@@ -29,5 +29,7 @@ int main() {
 
     graph.optimalRoute(originAirport, arrivalAirport, true);
 
+    graph.fewestStops(originAirport, arrivalAirport);
+
     return 0;
 }
