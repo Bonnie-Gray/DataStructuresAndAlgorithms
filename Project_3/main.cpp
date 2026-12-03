@@ -27,9 +27,16 @@ int main() {
 
     graph.optimalRoute(originAirport, arrivalAirport, false);
 
-    graph.optimalRoute(originAirport, arrivalAirport, true);
+    //graph.optimalRoute(originAirport, arrivalAirport, true);
 
-    graph.fewestStops(originAirport, arrivalAirport);
+    //graph.fewestStops(originAirport, arrivalAirport);
+
+    std::string destinationState;
+
+    std::cout << "\nEnter destination state: ";
+    std::cin >> destinationState;
+
+    graph.shortestRoutesToState(originAirport, destinationState);
 
     return 0;
 }

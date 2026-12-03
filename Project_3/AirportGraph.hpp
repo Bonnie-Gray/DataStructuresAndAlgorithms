@@ -22,6 +22,9 @@ public:
     void optimalRoute(std::string originAirport, std::string arrivalAirport, bool byCost) const;
 
     void fewestStops(std::string originAirport, std::string arrivalAirport) const;
+
+    void shortestRoutesToState(std::string originAirport, std::string arrivalState) const;
+
 private:
 
     std::vector<Airport> airportlist;
@@ -36,7 +39,7 @@ private:
 
     void getAllPaths(int cur_index, int originIndex, const std::vector<std::vector<int>>& previous, std::vector<int>& path, std::vector<std::vector<int>>& pathlist) const;
     void getPathTotals(const std::vector<int>& path, int& totalDistance, int& totalCost) const;
-    void sortPaths(std::vector<std::vector<int>>& pathlist) const;
+    void sortPaths(std::vector<std::vector<int>>& pathlist, bool byCost) const;
 };
 
 #endif

@@ -331,7 +331,7 @@ void AirportGraph::getPathTotals(const std::vector<int>& path, int& totalDistanc
     }
 }
 
-void AirportGraph::sortPaths(std::vector<std::vector<int>>& pathlist) const {
+void AirportGraph::sortPaths(std::vector<std::vector<int>>& pathlist, bool byCost) const {
 
     for (int i = 0; i < pathlist.size(); i++) {
 
@@ -349,9 +349,19 @@ void AirportGraph::sortPaths(std::vector<std::vector<int>>& pathlist) const {
 
             getPathTotals(pathlist[j], distance, cost);
 
-            if (cost < minCost ||
-                (cost == minCost && distance < minDistance)) {
+            bool better;
 
+            // Select the primary sorting criterion.
+            if (byCost) {
+                better = cost < minCost ||
+                         (cost == minCost && distance < minDistance);
+            }
+            else {
+                better = distance < minDistance ||
+                         (distance == minDistance && cost < minCost);
+            }
+
+            if (better) {
                 minIndex = j;
                 minDistance = distance;
                 minCost = cost;
@@ -359,5 +369,61 @@ void AirportGraph::sortPaths(std::vector<std::vector<int>>& pathlist) const {
         }
 
         std::swap(pathlist[i], pathlist[minIndex]);
+    }
+}
+
+void AirportGraph::shortestRoutesToState(std::string originAirport, std::string arrivalState) const {
+    int originIndex = findAirport(originAirport);
+
+    if(originIndex == -1) {
+        std::cout << "Invalid airport code." << std::endl;
+        return;
+    }
+
+    bool validState = false;
+
+    while(!validState) {
+        for (int i = 0; i < airportlist.size(); i++) {
+            if (airportlist[i].getState() == arrivalState) {
+                validState = true;
+                break;
+            }
+        }
+        
+        if(!validState) {
+            std::cout << "Invalid state abbreviation or state not in data set." <<std::endl;
+            std::cout << "Please eater a valid two-letter state abbreviation: " << std::endl;
+            
+            if(!(std::cin >> arrivalState)) {
+                return;
+            }
+        }
+    }
+
+    std::vector<int> weightlist;
+    std::vector<int> previous;
+
+    dijkstra(originIndex, false, weightlist, previous);
+
+    std::vector<std::vector<int>> pathlist;
+
+    for (int i = 0; i < airportlist.size(); i++) {
+        if (i != originIndex && airportlist[i].getState() == arrivalState && weightlist[i] != INT_MAX) {
+            pathlist.push_back(getPath(i, previous));
+        }
+    }
+    std::cout << "\nShortest routes from " << originAirport << " to airports in " << arrivalState << ":" << std::endl;
+
+    if(pathlist.empty()) {
+        std::cout << "Unable to reach this state from this airport." << std::endl;
+        return;
+    }
+    sortStatePaths(pathlist);
+
+    std::cout << "Number of Reachable airports: " << pathlist.size() << std::endl;
+
+    for(int i = 0; i < pathlist.size(); i++) {
+        std::cout << "\nRoute " << i + 1 << ":" << std::endl;
+        displayPath(pathlist[i]);
     }
 }
