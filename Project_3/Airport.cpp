@@ -37,6 +37,6 @@ void Airport::addFlight(Flight flight) {
     flightlist.push_back(flight);
 }
 
-void Airport::IncrementInbound() {
+void Airport::incrementInbound() {
     inbound++;
 }

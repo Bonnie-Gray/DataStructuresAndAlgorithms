@@ -7,7 +7,7 @@
 
 class Airport {
 public:
-    Airport(string code, string city, string state);
+    Airport(std::string code, std::string city, std::string state);
 
     std::string getCode() const;
     std::string getCity() const;
@@ -27,7 +27,7 @@ private:
     std::string city;
     std::string state;
     int inbound;
-    vector<Flight> flightlist;
-}
+    std::vector<Flight> flightlist;
+};
 
 #endif

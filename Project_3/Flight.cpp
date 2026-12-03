@@ -6,7 +6,7 @@ Flight::Flight(std::string ArrivalAirport, int Distance, int Cost)
 }
 
 std::string Flight::getArrivalAirport() const {
-    return arrivalAirport
+    return arrivalAirport;
 }
 
 int Flight::getDistance() const {
