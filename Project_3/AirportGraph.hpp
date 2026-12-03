@@ -19,6 +19,8 @@ public:
 
     void connectivityAnalysis() const;
 
+    void optimalRoute(std::string originAirport, std::string arrivalAirport, bool byCost) const;
+
 private:
 
     std::vector<Airport> airportlist;
@@ -27,6 +29,9 @@ private:
 
     static bool compareConnections(const Airport& a, const Airport& b);
 
+    void dijkstra(int originIndex, bool byCost, std::vector<int>& weights, std::vector<int>& previous) const;
+    std::vector<int> getPath(int arrivalIndex, const std::vector<int>& previous) const;
+    void displayPath(const std::vector<int>& path) const;
 };
 
 #endif

@@ -16,7 +16,18 @@ int main() {
 
     std::cout << "========================================" << std::endl;
 
-    graph.connectivityAnalysis();
-    
+    std::string originAirport;
+    std::string arrivalAirport;
+
+    std::cout << "Enter origin airport: ";
+    std::cin >> originAirport;
+
+    std::cout << "Enter arrival airport: ";
+    std::cin >> arrivalAirport;
+
+    graph.optimalRoute(originAirport, arrivalAirport, false);
+
+    graph.optimalRoute(originAirport, arrivalAirport, true);
+
     return 0;
 }

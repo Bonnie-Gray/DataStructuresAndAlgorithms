@@ -4,6 +4,7 @@
 #include <sstream>
 #include <algorithm>
 #include <iomanip>
+#include <climits>
 
 int AirportGraph::findAirport(std::string code) const {
     for (int i = 0; i < airportlist.size(); i++) {
@@ -120,4 +121,127 @@ void AirportGraph::connectivityAnalysis() const {
               << std::setw(8) << sortedAirportlist[i].getTotalConnections()
               << std::endl;
     }
+}
+
+void AirportGraph::dijkstra(int originIndex, bool byCost, std::vector<int>& weights, std::vector<int>& previous) const {
+    weights.assign(airportlist.size(), INT_MAX);
+    previous.assign(airportlist.size(), -1);
+
+    std::vector<bool> visited(airportlist.size(), false);
+
+    weights[originIndex] = 0;
+
+    while (true) {
+        int cur_index = -1;
+        int minWeight = INT_MAX;
+
+        for(int i = 0; i < airportlist.size(); i++) {
+            if(!visited[i] && weights[i] < minWeight) {
+                cur_index = i;
+                minWeight = weights[i];
+            }
+        }
+        if (cur_index == -1) {
+            break;
+        }
+
+        visited[cur_index] = true;
+
+        for (const Flight& flight : airportlist[cur_index].getFlightlist()) {
+            int neighbor = findAirport(flight.getArrivalAirport());
+
+            int weight;
+
+            if(byCost) {
+                weight = flight.getCost();
+            }
+            else {
+                weight = flight.getDistance();
+            }
+
+            if(weights[cur_index] + weight < weights[neighbor]) {
+                weights[neighbor] = weights[cur_index] + weight;
+                previous[neighbor] = cur_index;
+            }
+        }
+    }
+}
+
+std::vector<int> AirportGraph::getPath(int arrivalIndex, const std::vector<int>& previous) const {
+    std::vector<int> path;
+
+    int cur_index = arrivalIndex;
+    
+    while (cur_index != -1) {
+        path.push_back(cur_index);
+        cur_index = previous[cur_index];
+    }
+    std::reverse(path.begin(), path.end());
+
+    return path;
+}
+
+void AirportGraph::displayPath(const std::vector<int>& path) const {
+    int totalDistance = 0;
+    int totalCost = 0;
+
+    std::cout << "Path: ";
+
+    for (int i = 0; i < path.size(); i++) {
+        std::cout <<airportlist[path[i]].getCode();
+
+        if(i + 1 < path.size()) {
+            std::cout << " -> ";
+
+            std::string arrivalAirport = airportlist[path[i + 1]].getCode();
+        
+            for(const Flight& flight : airportlist[path[i]].getFlightlist()) {
+                if (flight.getArrivalAirport() == arrivalAirport) {
+                    totalDistance += flight.getDistance();
+                    totalCost += flight.getCost();
+
+                    break;
+                }
+            }
+        }
+    }
+    std::cout << std::endl;
+    std::cout << "Total Distance: " << totalDistance << " miles" << std::endl;
+    std::cout << "Total Cost: $" << totalCost << std::endl;
+}
+
+void AirportGraph::optimalRoute(std::string originAirport, std::string arrivalAirport, bool byCost) const {
+    int originIndex = findAirport(originAirport);
+    int arrivalIndex = findAirport(arrivalAirport);
+
+    if( originIndex == -1 || arrivalIndex == -1) {
+        std::cout << "Invalid airport code." << std::endl;
+        return;
+    }
+
+    if (originIndex == arrivalIndex) {
+        std::cout << "Origin and arrival airports must be different." << std::endl;
+        return;
+    }
+    std::vector<int> weights;
+    std::vector<int> previous;
+
+    dijkstra(originIndex, byCost, weights, previous);
+
+    if (byCost) {
+        std::cout << "\nCheapest route from ";
+    } else {
+        std::cout << "\nShortest route from ";
+    }
+    
+    std::cout <<originAirport << " to " << arrivalAirport << ":" << std::endl;
+
+    if (weights[arrivalIndex] == INT_MAX) {
+        std::cout << "No route exists." << std::endl;
+        return;
+    }
+
+    std::vector<int> path = getPath(arrivalIndex, previous);
+
+    displayPath(path);
 }
