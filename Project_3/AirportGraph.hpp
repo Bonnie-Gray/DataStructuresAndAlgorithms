@@ -17,11 +17,15 @@ public:
     int getAirportCount() const;
     int getFlightCount() const;
 
+    void connectivityAnalysis() const;
+
 private:
 
     std::vector<Airport> airportlist;
 
     int findAirport(std::string code) const;
+
+    static bool compareConnections(const Airport& a, const Airport& b);
 
 };
 

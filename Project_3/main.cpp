@@ -16,5 +16,7 @@ int main() {
 
     std::cout << "========================================" << std::endl;
 
+    graph.connectivityAnalysis();
+    
     return 0;
 }
