@@ -289,7 +289,7 @@ void AirportGraph::fewestStops(std::string originAirport, std::string arrivalAir
 
     getAllPaths(arrivalIndex, originIndex, previous, path, pathlist);
 
-    sortPaths(pathlist);
+    sortPaths(pathlist, true);
 
     std::cout << "Number of Stops: " << distancelist[arrivalIndex] - 1 << std::endl;
     std::cout << "Number of Routes: " << pathlist.size() << std::endl;
@@ -418,7 +418,7 @@ void AirportGraph::shortestRoutesToState(std::string originAirport, std::string 
         std::cout << "Unable to reach this state from this airport." << std::endl;
         return;
     }
-    sortStatePaths(pathlist);
+    sortPaths(pathlist, false);
 
     std::cout << "Number of Reachable airports: " << pathlist.size() << std::endl;
 
