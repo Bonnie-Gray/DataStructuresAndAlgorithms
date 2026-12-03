@@ -102,7 +102,7 @@ bool AirportGraph::compareConnections(const Airport& a, const Airport& b) {
 void AirportGraph::connectivityAnalysis() const {
     std::vector<Airport> sortedAirportlist = airportlist;
 
-    std::sort(sortedAirportlist.begin(), sortedAirportlist.end(), compareConnection);
+    std::sort(sortedAirportlist.begin(), sortedAirportlist.end(), compareConnections);
 
         std::cout << "\nAirport Connectivity Analysis\n";
     std::cout << "============================================\n";
@@ -113,11 +113,11 @@ void AirportGraph::connectivityAnalysis() const {
               << std::setw(12) << "Outbound"
               << std::setw(8) << "Total"
               << std::endl;
-    for (int i = 0; i < sortedAirports.size(); i++) {
-    std::cout << std::setw(12) << sortedAirports[i].getCode()
-              << std::setw(12) << sortedAirports[i].getInbound()
-              << std::setw(12) << sortedAirports[i].getOutbound()
-              << std::setw(8) << sortedAirports[i].getTotalConnections()
+    for (int i = 0; i < sortedAirportlist.size(); i++) {
+    std::cout << std::setw(12) << sortedAirportlist[i].getCode()
+              << std::setw(12) << sortedAirportlist[i].getInbound()
+              << std::setw(12) << sortedAirportlist[i].getOutbound()
+              << std::setw(8) << sortedAirportlist[i].getTotalConnections()
               << std::endl;
     }
 }
